@@ -1,183 +1,490 @@
 <!DOCTYPE html>
+
 <html lang="de">
 <head>
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Brute OS Desktop</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
+    /*   Main Settings   */
+
+    :root {
+        --bg-dark: rgba(20, 20, 20, 0.78);
+        --app-bg: #1a1a1a;
+        --app-hover: #292929;
+        --border: #353535;
+        --text: #ffffff;
+        --text-muted: #cccccc;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
     body {
         margin: 0;
-        height: 100vh;
+        min-height: 100vh;
+        height: 100dvh;
         overflow: hidden;
-        font-family: Arial, sans-serif;
-        color: #e5e5e5;
 
-        /* Dein echtes Wallpaper */
-        background: url("Startpage.png") no-repeat center center fixed;
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--text);
+
+        background:
+            url("Startpage.png")
+            no-repeat center center fixed;
+
         background-size: cover;
     }
 
-    /* SYSTEM INFO */
+
+    /*   System Information   */
+
     .system-info {
         position: absolute;
         top: 15px;
         right: 20px;
+
+        padding: 10px 14px;
+
         text-align: right;
         font-size: 0.9rem;
-        line-height: 1.4rem;
-        color: #ccc;
-        background: rgba(20,20,20,0.55);
-        padding: 10px 14px;
-        border-radius: 10px;
-        border: 1px solid #333;
-        backdrop-filter: blur(4px);
+        line-height: 1.5rem;
+
+        color: var(--text-muted);
+
+        background: var(--bg-dark);
+
+        border: 1px solid var(--border);
+        border-radius: 12px;
+
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
     }
 
     #weather {
         cursor: pointer;
-        text-decoration: underline;
+        transition: color 0.2s ease;
     }
 
-    /* TASKBAR */
+    #weather:hover {
+        color: white;
+    }
+
+
+    /*   Taskbar   */
+
     .taskbar {
         position: absolute;
         bottom: 40px;
         left: 50%;
+
         transform: translateX(-50%);
+
         display: flex;
+        align-items: center;
+        justify-content: center;
         gap: 22px;
-        background: rgba(20,20,20,0.7);
+
         padding: 14px 26px;
-        border-radius: 20px;
-        border: 1px solid #333;
-        box-shadow: 0 0 25px rgba(0,0,0,0.6);
-        backdrop-filter: blur(6px);
+
+        background: var(--bg-dark);
+
+        border: 1px solid var(--border);
+        border-radius: 24px;
+
+        box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+
+
+    /*   App Buttons   */
+
+    .liquid-btn {
+        display: block;
+
+        color: white;
+        text-decoration: none;
+
+        -webkit-tap-highlight-color: transparent;
     }
 
     .app {
-        width: 70px;
-        height: 70px;
-        background: #1a1a1a;
-        border: 1px solid #333;
-        border-radius: 14px;
+        width: 88px;
+        height: 90px;
+
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
+
+        gap: 5px;
+
+        background: var(--app-bg);
+
+        border: 1px solid var(--border);
+        border-radius: 17px;
+
         cursor: pointer;
-        transition: 0.2s;
-        text-align: center;
-        font-size: 0.75rem;
+
+        color: white;
+        font-size: 0.85rem;
+
+        transition:
+            transform 0.2s ease,
+            background 0.2s ease,
+            border-color 0.2s ease;
     }
 
     .app:hover {
-        background: #222;
-        transform: translateY(-4px);
+        background: var(--app-hover);
+        border-color: #555;
+
+        transform: translateY(-5px);
     }
 
+    .app:active {
+        transform: scale(0.95);
+    }
+
+    .liquid-btn:focus-visible {
+        outline: 2px solid white;
+        outline-offset: 4px;
+        border-radius: 17px;
+    }
+
+
+    /*   App Icons   */
+
     .icon {
-        width: 38px;
-        height: 38px;
-        background: #444;
-        border-radius: 8px;
+        width: 48px;
+        height: 48px;
+
         display: flex;
         align-items: center;
         justify-content: center;
+
+        background: #444;
+
+        border-radius: 10px;
+
+        color: white;
+
         font-weight: bold;
-        font-size: 1rem;
-        margin-bottom: 5px;
-        color: #fff;
+        font-size: 1.25rem;
+
+        user-select: none;
     }
+
+
+ /*   Responsive Design   */
+
+    @media (max-width: 850px) {
+
+        .taskbar {
+            width: calc(100% - 24px);
+            gap: 10px;
+            padding: 12px;
+            flex-wrap: wrap;
+        }
+
+        .app {
+            width: 70px;
+            height: 78px;
+            font-size: 0.75rem;
+        }
+
+        .icon {
+            width: 40px;
+            height: 40px;
+        }
+    }
+
+    @media (max-width: 480px) {
+
+        .taskbar {
+            bottom: 15px;
+            gap: 8px;
+        }
+
+        .app {
+            width: 65px;
+            height: 72px;
+        }
+
+        .system-info {
+            top: 10px;
+            right: 10px;
+            font-size: 0.8rem;
+        }
+    }
+
 </style>
+
 </head>
 
 <body>
 
-<!-- SYSTEM INFO -->
+<!--   System Information   -->
+
 <div class="system-info">
-    <div id="internet">Internet: prüfen…</div>
-    <div id="weather" onclick="changePLZ()">Wetter: …</div>
-    <div id="datetime">--:--</div>
+
+    <div id="internet">
+        Internet: Prüfen...
+    </div>
+
+    <div id="weather" onclick="changePLZ()">
+        Wetter: ...
+    </div>
+
+    <div id="datetime">
+        --:--
+    </div>
+
 </div>
 
-<!-- TASKBAR -->
-<div class="taskbar">
-    
-   <a href="https://share-io.github.io/NexoraSUB/index.html" class="liquid-btn">
-  <div class="app">
-    <div class="icon">W</div>
-    Word
-  </div>
-</a>
 
-<a href="https://share-io.github.io/NexoraSUB/index.html" class="liquid-btn">
-  <div class="app">
-    <div class="icon">X</div>
-    Excel
-  </div>
-</a>
-    
-    
-    <div class="app"><div class="icon">P</div>PowerP.</div>
-    <div class="app"><div class="icon">O</div>OneNote</div>
-    <div class="app"><div class="icon">PDF</div>PDF</div>
-    <div class="app"><div class="icon">N</div>Notizen</div>
-    <div class="app"><div class="icon">K</div>Kalender</div>
-    <div class="app"><div class="icon">B</div>Browser</div>
-</div>
+<!--   Taskbar   -->
+
+<nav class="taskbar" aria-label="Anwendungen">
+
+    <!--   Word   -->
+
+    <a
+        href="https://share-io.github.io/NexoraSUB/index.html"
+        class="liquid-btn"
+        aria-label="Word öffnen"
+    >
+        <div class="app">
+            <div class="icon">W</div>
+            Word
+        </div>
+    </a>
+
+
+    <!--   Excel   -->
+
+    <a
+        href="https://share-io.github.io/NexoraSUB/index.html"
+        class="liquid-btn"
+        aria-label="Excel öffnen"
+    >
+        <div class="app">
+            <div class="icon">X</div>
+            Excel
+        </div>
+    </a>
+
+
+    <!--   Powerpoint   -->
+
+    <div class="app">
+        <div class="icon">P</div>
+        PowerP.
+    </div>
+
+
+    <!--   OneNote   -->
+
+    <div class="app">
+        <div class="icon">O</div>
+        OneNote
+    </div>
+
+
+    <!--   PDF   -->
+
+    <div class="app">
+        <div class="icon">PDF</div>
+        PDF
+    </div>
+
+
+    <!--   Notizen   -->
+
+    <div class="app">
+        <div class="icon">N</div>
+        Notizen
+    </div>
+
+
+    <!--   Kalender   -->
+
+    <div class="app">
+        <div class="icon">K</div>
+        Kalender
+    </div>
+
+
+    <!--   Browser   -->
+
+    <div class="app">
+        <div class="icon">B</div>
+        Browser
+    </div>
+
+</nav>
+
+
+<!-- =================================
+     JAVASCRIPT
+================================= -->
 
 <script>
-/* DATUM + UHRZEIT */
-function updateClock() {
-    const now = new Date();
-    const dd = String(now.getDate()).padStart(2, "0");
-    const mm = String(now.getMonth() + 1).padStart(2, "0");
-    const yyyy = now.getFullYear();
-    const date = `${dd}.${mm}.${yyyy}`;
-    const time = now.toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"});
-    document.getElementById("datetime").textContent = date + " · " + time;
-}
-setInterval(updateClock, 1000);
-updateClock();
 
-/* INTERNET */
-function checkInternet() {
-    fetch("https://example.com", {mode: "no-cors"})
-        .then(() => document.getElementById("internet").textContent = "Internet: Online")
-        .catch(() => document.getElementById("internet").textContent = "Internet: Offline");
-}
-checkInternet();
+    /* =================================
+       DATUM UND UHRZEIT
+    ================================= */
 
-/* WETTER */
-let PLZ = "92364";
+    function updateClock() {
 
-async function loadWeather() {
-    try {
-        const geo = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${PLZ}&count=1`)
-            .then(r => r.json());
+        const now = new Date();
 
-        const { latitude, longitude } = geo.results[0];
+        const date = now.toLocaleDateString("de-DE", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        });
 
-        const weather = await fetch(
-            `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m`
-        ).then(r => r.json());
+        const time = now.toLocaleTimeString("de-DE", {
+            hour: "2-digit",
+            minute: "2-digit"
+        });
 
-        document.getElementById("weather").textContent =
-            "Wetter: " + weather.current.temperature_2m + "°C";
-    } catch {
-        document.getElementById("weather").textContent = "Wetter: Fehler";
+        document.getElementById("datetime").textContent =
+            `${date} · ${time}`;
     }
-}
-loadWeather();
 
-/* PLZ ändern */
-function changePLZ() {
-    const newPLZ = prompt("Neue Postleitzahl eingeben:", PLZ);
-    if (!newPLZ) return;
-    PLZ = newPLZ;
+    updateClock();
+
+    setInterval(updateClock, 1000);
+
+
+    /*   Internetverbindung   */
+
+    async function checkInternet() {
+
+        const status = document.getElementById("internet");
+
+        if (!navigator.onLine) {
+            status.textContent = "Internet: Offline";
+            return;
+        }
+
+        try {
+
+            await fetch(
+                "https://www.google.com/generate_204",
+                {
+                    mode: "no-cors",
+                    cache: "no-store"
+                }
+            );
+
+            status.textContent = "Internet: Online";
+
+        } catch {
+
+            status.textContent = "Internet: Offline";
+
+        }
+    }
+
+    checkInternet();
+
+    window.addEventListener("online", checkInternet);
+    window.addEventListener("offline", checkInternet);
+
+    setInterval(checkInternet, 60000);
+
+
+   /*   Wetter   */
+
+    let PLZ = "92364";
+
+    async function loadWeather() {
+
+        const weatherElement =
+            document.getElementById("weather");
+
+        weatherElement.textContent = "Wetter: Laden...";
+
+        try {
+
+            //   Standort via Postleitzahl
+
+            const geoResponse = await fetch(
+                `https://api.zippopotam.us/de/${PLZ}`
+            );
+
+            if (!geoResponse.ok) {
+                throw new Error("PLZ nicht gefunden");
+            }
+
+            const geo = await geoResponse.json();
+
+            const place = geo.places[0];
+
+            const latitude = place.latitude;
+            const longitude = place.longitude;
+
+
+            //   Wetterdaten abrufen
+
+            const weatherResponse = await fetch(
+                `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m`
+            );
+
+            if (!weatherResponse.ok) {
+                throw new Error("Wetter nicht verfügbar");
+            }
+
+            const weather = await weatherResponse.json();
+
+            const temperature =
+                weather.current.temperature_2m;
+
+            weatherElement.textContent =
+                `Wetter: ${temperature}°C`;
+
+        } catch (error) {
+
+            weatherElement.textContent =
+                "Wetter: Nicht verfügbar";
+
+            console.error("Wetterfehler:", error);
+
+        }
+    }
+
     loadWeather();
-}
+
+
+/*   Postleitzahl ändern   */
+
+    function changePLZ() {
+
+        const newPLZ = prompt(
+            "Neue Postleitzahl eingeben:",
+            PLZ
+        );
+
+        if (!newPLZ) return;
+
+        if (!/^\d{5}$/.test(newPLZ)) {
+            alert("Bitte eine gültige 5-stellige PLZ eingeben.");
+            return;
+        }
+
+        PLZ = newPLZ;
+
+        loadWeather();
+    }
+
 </script>
 
 </body>
